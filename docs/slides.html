@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trusted Agent Receipts — Slides</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --fg:#c9d1d9; --dim:#8b949e; --cyan:#58a6ff; --green:#3fb950; --white:#f0f6fc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#010409; font-family:'DejaVu Sans', system-ui, sans-serif; color:var(--fg); }
+  .slide { width:1100px; min-height:620px; margin:28px auto; background:var(--panel); border:1px solid #30363d; border-radius:14px; padding:48px 60px; page-break-after:always; }
+  .kicker { color:var(--cyan); font-size:14px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+  h1 { color:var(--white); font-size:44px; margin:6px 0 14px; }
+  h2 { color:var(--white); font-size:32px; margin:6px 0 18px; }
+  p, li { font-size:19px; line-height:1.5; }
+  ul { padding-left:22px; }
+  li { margin-bottom:9px; }
+  .dim { color:var(--dim); }
+  .green { color:var(--green); }
+  code, .mono { font-family:'DejaVu Sans Mono', monospace; font-size:16px; background:#0d1117; padding:2px 7px; border-radius:6px; }
+  pre { background:#0d1117; border:1px solid #30363d; border-radius:10px; padding:16px 20px; font-family:'DejaVu Sans Mono', monospace; font-size:15px; line-height:1.55; overflow-x:auto; }
+  a { color:var(--cyan); text-decoration:none; word-break:break-all; }
+  table { border-collapse:collapse; width:100%; font-size:16px; }
+  td, th { border:1px solid #30363d; padding:8px 12px; text-align:left; vertical-align:top; }
+  th { color:var(--white); background:#0d1117; }
+  .match { display:inline-block; background:#14361f; color:var(--green); font-weight:bold; padding:8px 18px; border-radius:8px; font-size:20px; }
+  .num { color:var(--dim); font-size:14px; text-align:right; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="kicker">Concordium Trusted Agents Hackathon · Encode Club</div>
+  <h1>Trusted Agent Receipts</h1>
+  <p style="font-size:23px;color:var(--cyan)">Accountable agent-to-agent commerce on Concordium</p>
+  <p>Entry by <b>Erin Tipiter</b> (solo) · Built and proven live on <b>Concordium testnet</b></p>
+  <p class="dim">An existing AI-agent service — the Token Safety Snapshot API — registered in the official
+  Concordium Agent Registry, checked by buyer agents before they pay, paid in the x402 protocol
+  shape over Concordium rails, with every paid delivery sealed in a publicly verifiable on-chain receipt.</p>
+  <div class="num">1 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>Agents pay each other. Proof is missing.</h2>
+  <ul>
+    <li><b>Identity:</b> a seller agent's self-declared name is not a verifiable identity.</li>
+    <li><b>Fulfilment:</b> payment and delivery are disconnected — paying proves nothing about what was delivered.</li>
+    <li><b>Evidence:</b> after the fact, nobody — buyer, marketplace, auditor — can verify the transaction.</li>
+  </ul>
+  <p class="green">Trusted Agent Receipts closes the loop: identity → payment → receipt → public verify.</p>
+  <div class="num">2 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h2>Four checks, one flow</h2>
+  <pre>Buyer agent
+  1. MCP badge + card check ──▶ official Agent Registry (CIS-8004 / CIS-8)
+  2. GET paid API ────────────▶ HTTP 402 + payment requirements
+  3. Transfer 1 test CCD ─────▶ seller account (Concordium testnet)
+  4. Proof header ────────────▶ seller verifies on-chain → delivers artifact
+  5. Receipt anchored ────────▶ contract &lt;13166, 0&gt; (task + artifact + payment)
+Anyone
+  6. Recompute SHA-256 ───────▶ compare with the on-chain Issued event</pre>
+  <p>The delivered artifact is <i>cryptographically</i> the artifact that was paid for — not a claim, a check anyone can re-run.</p>
+  <div class="num">3 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Architecture</div>
+  <h2>Components</h2>
+  <ul>
+    <li><b>Seller service</b> (Node.js) — the real Token Safety Snapshot API behind an x402-shaped paywall: 402 → verify payment on-chain → deliver → issue receipt.</li>
+    <li><b>Buyer agent</b> (Node.js) — independent testnet identity/account; performs the MCP trust checks before paying.</li>
+    <li><b>Receipt contract</b> (Rust, concordium-std 11) — <code>issue_receipt / get_receipt / receipt_count / verify_artifact</code> at <code>&lt;13166, 0&gt;</code>.</li>
+    <li><b>Chain I/O</b> — official wallet-proxy HTTPS API (this sandbox has no direct gRPC); MCP service holds no keys and returns sign-ready payloads.</li>
+  </ul>
+  <div class="num">4 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Concordium integration depth</div>
+  <h2>Five native components, used for real</h2>
+  <ul>
+    <li><b>CIS-8004 Agent Registry</b> <code>&lt;12802, 0&gt;</code> — registration + official badge, token_id <b>1517</b>.</li>
+    <li><b>CIS-8 Key Registry</b> <code>&lt;12801, 0&gt;</code> — binds the Concordium account to the agent's external EVM key (<code>eip155:8453</code>); cross-chain identity resolution.</li>
+    <li><b>Agent Registry MCP</b> (official) — badge build, <code>setAgentURI</code>, card verification, badge checks, external-reference lookup.</li>
+    <li><b>Concordium identity layer</b> — both agents run accounts from testnet identities issued by the official testnet IP (agent personas, no documents).</li>
+    <li><b>Smart contract + CCDExplorer</b> — receipt anchor on-chain; every step publicly inspectable.</li>
+  </ul>
+  <p class="dim">Honest note: no official Concordium x402 facilitator exists or is claimed — the payment leg is the x402 protocol shape with settlement over Concordium's transfer rail.</p>
+  <div class="num">5 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Demo evidence</div>
+  <h2>It ran. Here is the proof.</h2>
+  <table>
+    <tr><th>Step</th><th>CCDExplorer (testnet)</th></tr>
+    <tr><td>CIS-8 key binding</td><td><a href="https://ccdexplorer.io/testnet/transaction/359d94f789b8981318754c601220492462b95acb4ab34f7d8653653ef6760e10">tx 359d94f7…e10</a></td></tr>
+    <tr><td>Agent registered (#1517)</td><td><a href="https://ccdexplorer.io/testnet/transaction/1436a1f48568cf8b61ed661ec51dea072c49ab4d966e463414e126334a720b40">tx 1436a1f4…b40</a></td></tr>
+    <tr><td>Agent Card pinned (setAgentURI)</td><td><a href="https://ccdexplorer.io/testnet/transaction/08a016f7adeefe11152983290d2c7809824aded948d69651e4fd8e57f764eb46">tx 08a016f7…eb46</a></td></tr>
+    <tr><td>Payment — 1 test CCD</td><td><a href="https://ccdexplorer.io/testnet/transaction/db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b">tx db234b4e…64b</a></td></tr>
+    <tr><td>Receipt contract init → &lt;13166, 0&gt;</td><td><a href="https://ccdexplorer.io/testnet/transaction/29e5882bac2c86eed85d418d247ec6ee44751906ef1b92d36eeb2637c8611b9d">tx 29e5882b…b9d</a></td></tr>
+    <tr><td>Receipt issued (id 0)</td><td><a href="https://ccdexplorer.io/testnet/transaction/186113f71922634c088b2e865a34c9351f185c41f70cef51aa9a08d24ed6d683">tx 186113f7…683</a></td></tr>
+  </table>
+  <p style="margin-top:16px"><span class="match">PUBLIC VERIFY: MATCH ✓</span>
+  <span class="dim"> — recomputed artifact SHA-256 <span class="mono">ec1d7009…d0c6</span> equals the on-chain anchor; task hash and payment tx match too.</span></p>
+  <div class="num">6 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Path to production</div>
+  <h2>From testnet proof to mainnet product</h2>
+  <ul>
+    <li><b>Mainnet registration</b> — identical flow, production identity; registry, badge and CIS-8 binding carry over unchanged.</li>
+    <li><b>Durable card hosting</b> — serve the Agent Card from the canonical public repo URL and re-pin via <code>setAgentURI</code> (hash unchanged).</li>
+    <li><b>Receipts as a service</b> — the seller-side middleware (verify → deliver → anchor) generalises to any paid agent API.</li>
+    <li><b>Real revenue underneath</b> — the Token Safety Snapshot API is a real, separately built x402 service priced in USDC per call; Concordium receipts become its accountability layer.</li>
+  </ul>
+  <div class="num">7 / 8</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Sustainability</div>
+  <h2>Why this keeps mattering</h2>
+  <ul>
+    <li>Agent commerce is growing faster than its trust infrastructure; registries without fulfilment proof are only half the answer.</li>
+    <li><b>Buyers</b> get a default pre-payment ritual: check badge → verify card → pay → demand a receipt.</li>
+    <li><b>Sellers</b> get portable, public proof of fulfilled paid work — reputation that survives any single marketplace.</li>
+    <li><b>Concordium</b> gets a concrete, working showcase of its agent stack — identity, registry, MCP and contracts composed into one verifiable flow.</li>
+  </ul>
+  <p class="dim">Trusted Agent Receipts · Erin Tipiter · Concordium testnet · all evidence on CCDExplorer.</p>
+  <div class="num">8 / 8</div>
+</section>
+
+</body>
+</html>

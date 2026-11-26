@@ -1,0 +1,32 @@
+=== TRUSTED AGENT RECEIPTS — TESTNET DEMO ===
+seller (agent)  : 3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA
+buyer  (agent)  : 4MMRk7uBmoVXBrC4H7pzvMxtX9XddJTfbHo3221gRNazjHRMCu
+
+[1] Buyer checks the seller in the official Agent Registry (MCP) before hiring
+    check_badge: {"token_id":1517,"token_address":"JyP9YMpZiLonUUpnUG9Xc","agent_uri":"https://muse.ai/files/1510277335493841/1133161812894116/cvkimb9exebgp6axzqwkyyfv/agent-card.json","http_status":200,"card_sha256":"2b3d334b9e2650a2bc5ebb9b332da92749db0724db5bac231e88b55799d8700b","on_chain":{"owner_account":"3Jvn
+    verify_agent_card: {"network":"testnet","token_id":"1517","on_chain_uri":"https://muse.ai/files/1510277335493841/1133161812894116/cvkimb9exebgp6axzqwkyyfv/agent-card.json","on_chain_hash_hex":"2b3d334b9e2650a2bc5ebb9b332da92749db0724db5bac231e88b55799d8700b","fetched":{"http_status":200,"byte_length":2816,"sha256_hex"
+    agent_by_external_reference (CIS-8 -> EVM key): {"network":"testnet","token_address":"JyP9YMpZiLonUUpnUG9Xc","token_id":"1517","token_id_u64":1517,"owner_account":"3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA","agent_uri":"https://muse.ai/files/1510277335493841/1133161812894116/cvkimb9exebgp6axzqwkyyfv/agent-card.json","metadata_hash_hex":"
+    -> seller is registered agent #1517 with a valid badge. Buyer proceeds.
+
+[2] Buyer requests a Token Safety Snapshot (USDC on Base)
+    HTTP 402 {"error":"payment required","accepts":[{"scheme":"concordium-transfer","network":"concordium:testnet","amountMicroCcd":"1000000","amountCcd":"1","payTo":"3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA","resource":"/v1/token-safety","description":"Token Saf
+
+[3] Buyer pays 1 test CCD on Concordium testnet
+    payment tx: db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b
+    explorer  : https://ccdexplorer.io/testnet/transaction/db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b
+
+[4] Buyer presents the payment proof; seller verifies on-chain and delivers
+    HTTP 200 artifact bytes: 1065
+    artifact saved: /home/hatch/workspace/concordium-trusted-agents/agent/demo-artifact.json
+    artifact SHA-256: ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6
+
+[5] Seller anchors the work receipt on-chain (contract <13166,0>)
+    receipt tx: 186113f71922634c088b2e865a34c9351f185c41f70cef51aa9a08d24ed6d683
+    explorer  : https://ccdexplorer.io/testnet/transaction/186113f71922634c088b2e865a34c9351f185c41f70cef51aa9a08d24ed6d683 | outcome: success
+    on-chain Issued event: receipt_id 0
+
+[6] PUBLIC VERIFY — recompute the artifact hash, compare with the on-chain anchor
+    recomputed artifact SHA-256: ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6
+    on-chain anchored hash     : ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6
+    task hash match: true | payment tx match: true
+    RESULT: MATCH ✓ — the delivered artifact is exactly what was paid for and receipted.

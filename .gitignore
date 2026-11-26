@@ -1,0 +1,21 @@
+# Secrets — NEVER commit account keys, credentials, or identity material
+keys/
+*.key
+*-keys.json
+*account-keys*.json
+*aci*.json
+*id-use-data*.json
+*identity-object*.json
+*identity-token*.json
+*credential*.json
+*pio*.json
+*chi*.json
+
+# Dependencies & build output
+node_modules/
+target/
+*.log
+
+# OS / editor noise
+.DS_Store
+*.swp

@@ -1,0 +1,24 @@
+{
+ "contract": "trusted-agent-receipts",
+ "module_file": "/home/hatch/workspace/concordium-trusted-agents/contracts/trusted-agent-receipts/concordium-out/module.wasm.v1",
+ "module_sha256": "5138549ff83823bb8c9c26a1dfda172d78f1ddf8f52266a6fb78a72846ca4d7c",
+ "module_ref_used": "5138549ff83823bb8c9c26a1dfda172d78f1ddf8f52266a6fb78a72846ca4d7c",
+ "deploy_tx": "5f3cde9431bcff18da10a3aefd87e399dcd3f7d0f57382a1a719fc92496aae44",
+ "deploy_explorer": "https://ccdexplorer.io/testnet/transaction/5f3cde9431bcff18da10a3aefd87e399dcd3f7d0f57382a1a719fc92496aae44",
+ "init_tx": "29e5882bac2c86eed85d418d247ec6ee44751906ef1b92d36eeb2637c8611b9d",
+ "init_explorer": "https://ccdexplorer.io/testnet/transaction/29e5882bac2c86eed85d418d247ec6ee44751906ef1b92d36eeb2637c8611b9d",
+ "contract_address": {
+  "index": 13166,
+  "subindex": 0
+ },
+ "deployed_by": "3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA",
+ "at": "2026-11-26T11:53:51.283Z",
+ "init_status_flat": {
+  "address": {
+   "index": 13166,
+   "subindex": 0
+  },
+  "moduleRef": "5138549ff83823bb8c9c26a1dfda172d78f1ddf8f52266a6fb78a72846ca4d7c",
+  "outcome": "success"
+ }
+}

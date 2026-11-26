@@ -1,0 +1,56 @@
+{
+ "demo": "trusted-agent-receipts",
+ "network": "concordium:testnet",
+ "started_at": "2026-11-26T11:55:55.907Z",
+ "steps": {
+  "badge_check": {
+   "badge": "JyP9YMpZiLonUUpnUG9Xc",
+   "token_id": 1517,
+   "resolved": true
+  },
+  "payment_terms": {
+   "scheme": "concordium-transfer",
+   "network": "concordium:testnet",
+   "amountMicroCcd": "1000000",
+   "amountCcd": "1",
+   "payTo": "3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA",
+   "resource": "/v1/token-safety",
+   "description": "Token Safety Snapshot (one token, one chain)",
+   "proofHeader": "x-payment-tx: <concordium payment transaction hash>"
+  },
+  "payment": {
+   "tx": "db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b",
+   "explorer": "https://ccdexplorer.io/testnet/transaction/db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b",
+   "amount_micro_ccd": "1000000",
+   "from": "4MMRk7uBmoVXBrC4H7pzvMxtX9XddJTfbHo3221gRNazjHRMCu",
+   "to": "3Jvn2qBdZibreRBkcHLotJJjUMLrNfRkNkEacG9YyUJpy94VYA"
+  },
+  "artifact": {
+   "file": "/home/hatch/workspace/concordium-trusted-agents/agent/demo-artifact.json",
+   "sha256": "ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6",
+   "task": "token-safety-snapshot|chain=base|address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "task_sha256": "aee41cf8fc4dd25180b15daf02718d49652af11be765529ebd984a4c30d8763a"
+  },
+  "receipt": {
+   "tx": "186113f71922634c088b2e865a34c9351f185c41f70cef51aa9a08d24ed6d683",
+   "explorer": "https://ccdexplorer.io/testnet/transaction/186113f71922634c088b2e865a34c9351f185c41f70cef51aa9a08d24ed6d683",
+   "contract": {
+    "index": 13166,
+    "subindex": 0
+   },
+   "event": {
+    "receipt_id": 0,
+    "task_hash": "aee41cf8fc4dd25180b15daf02718d49652af11be765529ebd984a4c30d8763a",
+    "artifact_hash": "ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6",
+    "payment_tx": "db234b4e6bec5932c0c7f5bb2e5e22a288260a9d7a1332959fdf15ac19e5b64b"
+   }
+  },
+  "public_verify": {
+   "recomputed": "ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6",
+   "anchored": "ec1d7009c90930ac579b156895c8a6f868f41cf475b64c20e92aa3441b1ad0c6",
+   "match": true
+  }
+ },
+ "finished_at": "2026-11-26T11:56:19.055Z",
+ "result": "SUCCESS"
+}

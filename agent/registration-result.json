@@ -1,0 +1,11 @@
+{
+  "token_id": 1517,
+  "badge_token_address": "JyP9YMpZiLonUUpnUG9Xc",
+  "register_tx": "1436a1f48568cf8b61ed661ec51dea072c49ab4d966e463414e126334a720b40",
+  "cis8_tx": "359d94f789b8981318754c601220492462b95acb4ab34f7d8653653ef6760e10",
+  "set_agent_uri_tx": "08a016f7adeefe11152983290d2c7809824aded948d69651e4fd8e57f764eb46",
+  "card_v2_hash": "2b3d334b9e2650a2bc5ebb9b332da92749db0724db5bac231e88b55799d8700b",
+  "card_v2_interim_url": "https://muse.ai/files/1510277335493841/1133161812894116/cvkimb9exebgp6axzqwkyyfv/agent-card.json",
+  "card_v2_expires": "2026-11-28T11:43:12+00:00",
+  "canonical_card_url": "https://raw.githubusercontent.com/erintipiter-pixel/trusted-agent-receipts/main/agent-card.json"
+}
